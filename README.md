@@ -50,13 +50,15 @@ Integrate 完成模块归属、必要整理和受影响行为验证。日常整�
    ```
    INDEX.md  OVERVIEW.md  STATUS.md  HISTORY.md  CONVENTIONS.md  GLOSSARY.md
    detail_mem/MAP.md  detail_mem/PROGRESS.md  detail_mem/DECISIONS.md  DIRS.md
-   SHORT_MEMORY/  archive/
+   DIGEST.md  SHORT_MEMORY/  archive/
    ```
 
 2. **改名占位**：手动复制时，把文件里的 `<memory-docs>/` 全部替换成 `memory-docs/`；安装器会自动替换。
 
 3. **让 Agent 接手**：让 Agent 读 `memory-docs/INDEX.md`，建立认知；再用
    `init-memory` skill（或手动）把模板填成你项目的真实内容。
+
+`DIGEST.md` 默认每 7 天检查一次，记忆增长快的项目可以设为 3 天。到期后的第一个可写会话负责检查；无人进入项目时不会唤醒后台任务。页首记录检查和实际整理的时间，下面按文件记录条目数变化和归档去向。已有项目升级时在实际记忆入口加入同一条到期读取规则。
 
 推荐使用跨平台 Python 安装器：
 
@@ -224,8 +226,8 @@ vibe-memory-system/
 
 | Skill | 用途 |
 |---|---|
-| `init-memory` | 首次接入时扫描仓库，把 memory-docs 模板一次性填成真实内容 |
-| `update-living-docs` | 工作单元结束时按需写回可复用事实，核对证据 |
+| `init-memory` | “初始化项目记忆”会按项目已有材料冷启动；“从历史会话回填 X 的来由”只补指定缺口 |
+| `update-living-docs` | 平时在交付时按需写回；“Digest 一下项目记忆”从当前入口整理，也可指定单个主题 |
 | `evolutionary-development` | Explore / probe / 直接实现、Integrate、验证与 Consolidate 边界 |
 | `research-scaffold` | 初始化或调整研究目录职责，连接现有 memory，区分材料、判断、代码与写作 |
 | `research-engineering` | 数据与研究语义、可复现执行、探针和正式测试 |

@@ -6,9 +6,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from install_to_project import install_project
+from install_to_project import MEMORY_TEMPLATE_FILES, install_project
 from sync_skills import MANIFEST_FILENAME, SkillSyncConflict, check_skill_targets
-from validate_memory_docs import EXPECTED_FILES, validate_memory_docs
+from validate_memory_docs import EXPECTED_FILES, OPTIONAL_FILES, validate_memory_docs
 
 
 class MemoryDocsToolsTest(unittest.TestCase):
@@ -25,7 +25,8 @@ class MemoryDocsToolsTest(unittest.TestCase):
         self.temp_dir.cleanup()
 
     def _make_template_source(self) -> None:
-        for relative, spec in EXPECTED_FILES.items():
+        for relative in MEMORY_TEMPLATE_FILES:
+            spec = EXPECTED_FILES.get(relative) or OPTIONAL_FILES[relative]
             path = self.source / relative
             path.parent.mkdir(parents=True, exist_ok=True)
             body = (
