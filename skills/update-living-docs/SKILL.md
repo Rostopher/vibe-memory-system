@@ -1,6 +1,6 @@
 ---
 name: update-living-docs
-description: At work-unit delivery, quietly update existing project memory with verified changes useful to the next session. Respect user timing and deferral. Use structural validation for layout changes.
+description: Quietly write back verified findings at delivery. Run a Digest (Dreaming, 整理项目记忆) on request or when the project's DIGEST.md is due. Respect user timing and deferral.
 ---
 
 # Update Living Docs
@@ -33,6 +33,32 @@ read [health-and-maintenance.md](references/health-and-maintenance.md) completel
 Pre-existing warnings do not authorize unrelated rewrites.
 
 ## Historical Retrieval
+
+### When to run a Digest
+
+An explicit request to “digest project memory” or “整理这段记忆” starts a pass now.
+With a named topic, follow only its owners and sources. With no topic, start at the
+project's normal entry and status page; follow the records needed to clarify current
+work. A request to inspect or recommend changes only is read-only.
+
+During routine writeback, fix a duplicate or obsolete state directly if it affects
+the current task and the evidence settles it. On project entry, read only the schedule
+at the top of the registered DIGEST.md, if present. When due, follow its rules in the
+next writable session; check once even if several periods elapsed. Respect deferral
+and read-only tasks. Advance the project check timestamp only after a completed
+project-wide check. Log actual changes with before/after counts and archive destinations.
+A manual topic pass does not postpone the scheduled project check.
+
+For each topic, establish what the next reader needs to know and at what scope.
+Merge equivalent claims while preserving unique qualifications and evidence. Move a
+superseded state out of the current view, retaining a dated history or archive link.
+Keep distinct branches, components and populations distinguishable. If evidence is
+inconclusive, leave the discrepancy visible. Remove redundant text only after its
+unique information and retrieval paths are accounted for; preserve unique source files.
+Verify that a fresh reader can find both the current answer and its original basis.
+When a second pass would yield the same answer and pointers, stop.
+
+### Finding the evidence
 
 Before asserting no prior work, reopening a route, reversing a stable choice, diagnosing
 a regression or explaining history, search relevant topic terms and aliases across current

@@ -39,6 +39,7 @@ EXPECTED_FILES: dict[Path, FileSpec] = {
 
 # Optional extensions are validated when present but never required.
 OPTIONAL_FILES: dict[Path, FileSpec] = {
+    Path("DIGEST.md"): FileSpec("framework", "patch"),
     Path("research/EXPERIMENT_LEDGER.md"): FileSpec("detail", "append"),
 }
 

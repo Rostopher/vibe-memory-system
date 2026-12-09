@@ -1,6 +1,6 @@
 ---
 name: init-memory
-description: Initialize or migrate an installed memory-docs system from repository evidence. Use after memory-docs templates are installed but still contain placeholders, when existing briefs, plans, notes, and docs must be distilled into the standard layers, or when a user explicitly asks to initialize installed project memory. Do not use for routine incremental updates to already-initialized memory; use update-living-docs instead.
+description: Cold start project memory, backfill missing project decisions from relevant sessions, or migrate an installed memory protocol. Use for requests such as “初始化项目记忆”, “冷启动”, or “从以前的会话回填这个决定”. Use update-living-docs for routine writeback and Digest of existing records.
 ---
 
 # Init Memory
@@ -17,6 +17,38 @@ ledger.
 
 ## Workflow
 
+### Choose the starting point
+
+- **New project.** On “initialize project memory”, inspect the repository and the user's brief.
+  If little has happened yet, record the known goal, entry points and first agreed step.
+  Leave unknowns open and skip session search.
+- **Established project adopting memory.** The same request starts from existing code,
+  docs, artifacts and Git. Identify questions that would change how someone continues
+  the work, then use scoped session backfill for the unanswered ones.
+- **Existing memory with a specific gap.** “Backfill why we chose X” goes straight to
+  that question. Preserve initialized files and skip the full initialization workflow.
+  A request merely to explain a past decision calls for a read-only answer.
+
+First distinguish an absent or placeholder memory system from a newly created *project*.
+An ordinary visit to either project does not start initialization. An explicit request
+to install **and initialize** it covers both steps.
+
+### Session backfill
+
+1. Identify the repository, relevant subproject and known worktrees. Start with a
+   concrete clue from the current work: a PR, old feature name, artifact or branch.
+2. Search the available local session index (e.g. Codex or Pi) for matching threads.
+   Open the relevant turns and follow later corrections. Match the work itself when a
+   thread started in a parent directory; omit unrelated projects and private details.
+3. Use direct user statements for intent. Check implementation against a diff, merge
+   against Git, and experiments or deployment against their actual results. An assistant's
+   earlier summary alone is a lead. If history is unavailable, continue from repository
+   evidence and identify any consequential gap.
+4. Patch the existing owner, keeping the event date separate from today's recording time.
+   Retain a useful source pointer (session and turn, commit or artifact). If the owner
+   already answers the question with that evidence, finish without a duplicate entry.
+   Stop once the question is resolved or the available leads are exhausted.
+
 An explicit initialization or protocol-migration request authorizes that work without another
 memory closeout question. Installation alone is not a standing instruction to rewrite memory.
 Preserve later choices to defer updates or let the user summarize a discussion themselves.
@@ -32,7 +64,7 @@ Preserve later choices to defer updates or let the user summarize a discussion t
    - **partial**: real content mixed with placeholders;
    - **initialized**: substantial project-specific content.
 4. If memory is already initialized, preserve it and use `update-living-docs`
-   unless the user explicitly requests a migration.
+   unless the user requests a migration or scoped backfill.
 5. For an explicit migration of initialized memory:
    - replace generic confirmation and before/after validator boilerplate with work-unit writeback and checks appropriate to the change; preserve deliberately chosen local approval policies and registered paths;
    - never use template replacement to perform the migration;
@@ -117,6 +149,11 @@ Process files in this order:
 Leave `INDEX.md`, `SHORT_MEMORY/README.md`, and `archive/README.md` as protocol
 files unless the structure itself changed. During first initialization, replace
 template entries even in patch/append files; afterwards obey update modes.
+
+If the project adopts DIGEST.md, link it from the actual memory entry. For a
+new project, set the initial check time at completion. For existing real memory
+with no baseline, leave it due for a first check; preserve any established
+schedule and timestamps during migration.
 
 ### 6. Preserve source detail
 

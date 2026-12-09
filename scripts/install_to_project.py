@@ -11,6 +11,10 @@ from sync_skills import MANIFEST_FILENAME, SKILL_TARGETS, sync_skill_targets
 from validate_memory_docs import EXPECTED_FILES, validate_memory_docs
 
 
+# Ship the schedule in new installations; older layouts remain valid without it.
+MEMORY_TEMPLATE_FILES = (*EXPECTED_FILES, Path("DIGEST.md"))
+
+
 def _copy_template_file(source: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     text = source.read_text(encoding="utf-8").replace("<memory-docs>/", "memory-docs/")
@@ -43,7 +47,7 @@ def _preflight_managed_paths(
     destinations: list[Path] = []
     if component in {"all", "memory-docs"}:
         destinations.extend(
-            target / "memory-docs" / relative for relative in EXPECTED_FILES
+            target / "memory-docs" / relative for relative in MEMORY_TEMPLATE_FILES
         )
         destinations.append(target / "AGENTS.md")
     if component in {"all", "skills"}:
@@ -82,7 +86,7 @@ def _install_memory_docs(
 ) -> list[str]:
     destination_root = target / "memory-docs"
     existing_standard = [
-        relative for relative in EXPECTED_FILES if (destination_root / relative).exists()
+        relative for relative in MEMORY_TEMPLATE_FILES if (destination_root / relative).exists()
     ]
     if existing_standard and not force and not replace_memory_docs:
         raise FileExistsError(
@@ -108,7 +112,7 @@ def _install_memory_docs(
             )
 
     installed: list[str] = []
-    for relative in EXPECTED_FILES:
+    for relative in MEMORY_TEMPLATE_FILES:
         source = source_root / relative
         if not source.is_file():
             raise FileNotFoundError(f"template source is missing: {source}")

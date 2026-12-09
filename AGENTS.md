@@ -49,6 +49,7 @@ Always respond in Chinese-simplified.
 其余按需：代码定位读 `detail_mem/MAP.md`，模块状态读 `PROGRESS.md`，设计取舍读
 `DECISIONS.md` 当前视图，术语读 `GLOSSARY.md`，目录路由读 `DIRS.md`。
 `HISTORY.md`、`SHORT_MEMORY/`、archive 和实验详情不默认全部加载。
+若记忆目录已启用 `DIGEST.md`，进入项目时读其顶部周期和上次完成检查时间。到期的可写会话按该文件执行一次整理检查。
 
 在重开旧路线、避免重复实现、反转稳定决策、诊断回归或解释历史时，先用主题词及别名
 检索当前 owner、决策索引、相关记录与 Git。追到 proposal、pilot、confirmation、
@@ -76,7 +77,8 @@ closure / superseded 的实际状态，不停在首个命中。缺少文件不�
 
 ## Skills 与环境
 
-- 首次初始化用 `init-memory`；提交拆批用 `commit-planner`，完整提交用 `commit-pipeline`。
+- 冷启动或按主题从历史会话回填用 `init-memory`；集中整理现有记忆（Digest）用 `update-living-docs`。
+- 提交拆批用 `commit-planner`，完整提交用 `commit-pipeline`。
   提交授权不自动要求新增记忆记录，记忆也不要求必须先提交。
 - 新建或调整研究项目目录职责用 `research-scaffold`，沿用已有结构和实际记忆入口。
 - `.claude/skills/` 或 `.agents/skills/` 中同步 manifest 所拥有的 skills 是安装产物；
