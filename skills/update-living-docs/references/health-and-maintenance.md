@@ -26,9 +26,7 @@ The active memory surface should make these answers easy to find:
 
 Health checks protect retrieval and provenance. They do not optimize documents for minimum size and do not authorize automatic deletion or rewriting.
 
-Apply repairs within a user-confirmed memory batch or an explicit maintenance request. During
-ordinary implementation, report discovered discrepancies for closeout instead of immediately
-editing memory. Do not repeat a permission question for work already authorized.
+Correct verified discrepancies relevant to the work at delivery. Respect explicit timing and deferral. Bring up material uncertainties when they affect a decision.
 Long histories, troubleshooting records and handoffs are valid; read them on demand.
 
 ## 2. Conditional Historical Retrieval Gate
@@ -55,8 +53,7 @@ Use a bounded retrieval sequence:
 
 A plan authorizes exploration; it does not prove that the work ran or that its proposal became current truth. A positive pilot does not override a later failed confirmation. If the lifecycle remains ambiguous, report that uncertainty rather than inventing closure.
 
-When this gate reveals a durable retrieval gap, propose it for work-unit closeout; if maintenance
-is already authorized, repair the appropriate owner, index, lifecycle pointer or manifest.
+When this gate reveals a durable retrieval gap, repair the appropriate owner, index, lifecycle pointer or manifest.
 Do not copy the whole historical chain into `STATUS.md`.
 
 ## 3. Optional Health Metadata
@@ -100,7 +97,7 @@ Interpret findings as follows:
 | error | Deterministic memory contract is invalid | Repair errors introduced by the work before completion |
 | warning | High-signal integrity or heuristic health problem | Resolve when related to the work; otherwise preserve and report |
 
-Run validation before editing when the tool is available, then again afterward. This distinguishes pre-existing findings from regressions.
+Use this check for structural maintenance or a requested health review. For a layout change, validate afterward; take a baseline only if existing findings must be distinguished. For routine edits, verify the changed facts and links directly.
 
 Do not broaden a focused task into a repository-wide documentation rewrite. Always resolve:
 
@@ -207,7 +204,7 @@ Do not continuously rewrite archived material to match current truth. Add a date
 
 ## 7. Session Handoffs
 
-Write handoffs when explicitly requested or within the confirmed memory scope. Do not bypass
+Write handoffs when requested or when unfinished work needs a durable continuation point. Do not bypass
 a user's choice to defer memory by automatically creating a session note. A detailed handoff
 may be long when necessary; its ownership is temporary continuation context, not a word limit.
 

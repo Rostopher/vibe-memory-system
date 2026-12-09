@@ -13,7 +13,7 @@ not_for: "当前 TODO / 下一步（-> STATUS），模块进度（-> PROGRESS）
 
 ## 使用规则
 
-- 在用户确认的工作收尾或明确授权的记忆维护中集中记录，不跟随每个局部尝试更新。
+- 在实验产生可复核的结论时集中记录，不跟随每个局部尝试更新。
 - 复杂过程可完整保留；入口按主题索引，不将压缩篇幅作为目标。
 
 - 每个实验使用稳定 ID。
@@ -24,11 +24,16 @@ not_for: "当前 TODO / 下一步（-> STATUS），模块进度（-> PROGRESS）
 
 ## Entry Template
 
-### EXP-<ID>: <title> (<YYYY-MM-DD>)
+### EXP-<ID>: <title>
 
+- 记录时间: <YYYY-MM-DDThh:mm:ss±hh:mm>
+- 实验时间: <若与记录时间不同，填已知日期或时段>
 - Status: complete | blocked | inconclusive | invalid | superseded
 - Question / hypothesis:
-- Repository / code revision (mark uncommitted differences truthfully):
+- 仓库: <涉及本次实验的仓库>
+  - 分支: <branch>
+  - PR: <相关 PR 链接，如有>
+  - Commit: <实际运行的版本；有未提交改动时另注明基线及差异>
 - Protocol:
   - data / split:
   - model / method:
