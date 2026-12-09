@@ -1,6 +1,6 @@
 ---
 name: update-living-docs
-description: Review memory needs at a completed work unit and, after user confirmation or an explicit maintenance request, update project memory as one coherent batch. Preserve detailed evidence and searchable history. Do not write memory after every small edit or use handoffs to bypass a user's deferral.
+description: At work-unit delivery, quietly update existing project memory with verified changes useful to the next session. Respect user timing and deferral. Use structural validation for layout changes.
 ---
 
 # Update Living Docs
@@ -8,21 +8,15 @@ description: Review memory needs at a completed work unit and, after user confir
 Maintain verified project knowledge at work-unit boundaries. Keep default reading focused;
 allow full-length explanations when they help future diagnosis, research or continuation.
 
-## Establish the Update Scope First
+## When to write
 
-- During implementation, collect evidence in the working context. Do not repeatedly update
-  memory after each local fix, probe, attempt or commit.
-- When the user's request or agreed work unit reaches its delivery point, ask whether the
-  work is concluded and whether to update memory now. Discuss what should be retained,
-  then write the confirmed batch. This point may be before commit, after commit or after
-  deployment; neither commit nor deployment is a prerequisite.
-- An explicit request to edit, initialize, migrate, maintain or produce a memory handoff
-  already authorizes that scope. Complete it without asking again. Preserve prior choices
-  to defer, skip or let the user write the record; do not bypass them through SHORT_MEMORY.
-- If this work reveals stale memory before approval, report the discrepancy and propose
-  a correction for closeout. Verify material facts instead of relying on stale wording.
-- This gate concerns memory distillation, not documents or interface specifications already
-  required by the user's task. Do that authorized work without adding a second approval.
+At the agreed delivery point, consolidate verified changes that will help the next
+session into the relevant owner. Skip routine questions and separate maintenance
+reports. If there is nothing durable to add, leave the documents alone.
+Respect explicit timing, deferral, opt-outs and project-specific approval rules.
+If a choice remains unresolved, record its status and ask only about the choice
+when needed. Correct consequential stale claims against evidence. A memory update
+does not authorize commits, deployment, or changes to the underlying work.
 
 ## Read the Installed Contract
 
@@ -33,11 +27,6 @@ allow full-length explanations when they help future diagnosis, research or cont
    and optional health metadata. Do not preload all history.
 3. Ground claims in code, tests, executed commands, artifacts and explicit user decisions.
    Distinguish observation, interpretation, proposal, implementation and verification.
-4. For an authorized update batch, run the installed validator before editing when available:
-
-   ```bash
-   python3 .memory-docs-tools/validate_memory_docs.py .
-   ```
 
 For a substantial archive / compression pass, health repair or triggered historical question,
 read [health-and-maintenance.md](references/health-and-maintenance.md) completely.
@@ -75,6 +64,16 @@ Do not turn each changed API, bug fix or probe into a MAP / STATUS / DECISIONS u
 Only update owners affected by the completed batch. Non-owners link to the explanation.
 Test coverage maps belong with testing instructions; memory links to that maintained entry.
 
+For decision details and session handoffs, use the per-entry Markdown fields in the installed memory
+index if available. Start with the actual recording timestamp in ISO 8601 with a UTC
+offset, then add relevant status, repository, branch, PR URL, commit SHA and evidence
+link. Group Git references by repository. Use the revision that supports the claim;
+identify a base commit and material uncommitted changes separately. For a retrospective
+entry preserve a known event date separately from the recording time. Omit unavailable
+or inapplicable fields. Follow the fields with free prose explaining the outcome,
+rationale and limits. Reuse existing equivalent fields and link to this entry from
+summaries. For research, follow the optional ledger's protocol and artifact fields. Keep existing entries readable without a bulk backfill.
+
 Successful and failed exploration records should retain the goal, conditions, observations,
 interpretation, limits, failure / stopping cause, reopening conditions, repository and code
 revision, data / configuration and artifact pointers. A feasible but unintegrated demo is a
@@ -104,7 +103,7 @@ Move details only after the live conclusion and historical retrieval path are se
 Plans and pilots are not evidence of implementation. At closure, link the outcome to its
 confirmation or superseding evidence. A partially replaced choice must retain its scope.
 
-## Complete the Confirmed Batch
+## Finish the update
 
 1. Assemble the full work-unit outcome and separate stable facts, useful history, unfinished
    context and information with no lasting value.
@@ -112,13 +111,10 @@ confirmation or superseding evidence. A partially replaced choice must retain it
 3. Before compression, preserve stable conclusions and full useful evidence, add an archive
    manifest for multi-file bundles, and retain working retrieval links.
 4. Register actual new memory directories in DIRS. Do not create ceremonial empty layers.
-5. Validate once after the batch. Fix errors and relevant warnings introduced by the change;
-   report unrelated pre-existing findings without expanding scope.
+5. For ordinary edits, review the changed claims and links against their sources. After initialization, protocol migration, directory changes or bulk archiving, run the applicable project validator once if available. Run a baseline first only when distinguishing existing findings matters.
 
 Never archive current blockers or active evidence to satisfy a length budget. HISTORY and
 detail may be long; use topic / stage navigation when needed. Never invent completed work,
 tests, rationale or priorities. Do not fill empty templates with the current maintenance task.
 
-Report what changed, where detailed evidence lives, validation and remaining limitations.
-If no write was approved or no durable content warrants it, make no memory diff. Do not ask
-for another memory update just because this authorized maintenance operation finished.
+Report material corrections or limitations that affect the task. For an explicit memory maintenance request, summarize the changes and any checks performed.

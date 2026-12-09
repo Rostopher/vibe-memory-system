@@ -30,8 +30,7 @@ Create commit batches that are:
 
 ## Docs Heuristics
 
-Memory is reviewed at a completed work unit and written after confirmation or an explicit
-maintenance request. A commit alone does not require new memory. Respect deferral and do not
+At work-unit delivery, record verified findings according to project policy. A commit alone does not require new memory. Respect deferral and do not
 create a mandatory follow-up docs batch without the user's decision.
 
 - If `memory-docs/detail_mem/DECISIONS.md` records a decision implemented by the code, reference that decision in the feature batch.

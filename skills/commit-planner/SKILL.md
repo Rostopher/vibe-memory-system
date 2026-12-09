@@ -116,8 +116,7 @@ should usually not be mixed into a feature commit unless they are strictly requi
 
 ### 4. Docs can be attached or split
 
-Apply these strategies to existing or authorized document work. Ask about memory at a work-unit
-delivery point, not after every batch, and do not infer approval from a commit request.
+Apply these strategies to existing or authorized document work. Follow the project's work-unit writeback policy at delivery. Planning a batch alone does not trigger a memory update.
 
 Choose one of two strategies and explain the tradeoff:
 

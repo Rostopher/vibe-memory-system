@@ -34,9 +34,10 @@ Preserve later choices to defer updates or let the user summarize a discussion t
 4. If memory is already initialized, preserve it and use `update-living-docs`
    unless the user explicitly requests a migration.
 5. For an explicit migration of initialized memory:
+   - replace generic confirmation and before/after validator boilerplate with work-unit writeback and checks appropriate to the change; preserve deliberately chosen local approval policies and registered paths;
    - never use template replacement to perform the migration;
    - preserve current owners, frontmatter, custom directories, and project rules;
-   - merge the work-unit closeout gate, retrieval rules and lifecycle protocol into the actual
+   - merge the work-unit writeback, retrieval and lifecycle rules into the actual
      `AGENTS.md`, memory entry and related protocol owners; retain project business contracts;
    - add the decision registry progressively from existing stable IDs and
      high-signal current decisions rather than rewriting all history at once;
@@ -132,7 +133,7 @@ template entries even in patch/append files; afterwards obey update modes.
 
 ### 7. Validate
 
-Run the installed validator:
+For a standard installation, run the installed validator once after initialization or migration. For a custom layout, use its applicable project check.
 
 ```bash
 python3 .memory-docs-tools/validate_memory_docs.py .

@@ -56,10 +56,7 @@ Boundary rules:
 
 ## 3. Information flow
 
-After initialization, routine memory writes happen at a completed work unit, after the user
-confirms closeout and memory scope. An explicit initialization, migration or maintenance request
-already authorizes its scope. Do not write after every small edit, probe or commit.
-Commit and deployment are not prerequisites. Respect deferral and user-authored summaries.
+After initialization, consolidate verified, reusable findings at work-unit delivery. Respect project-specific approval rules, deferral and user-authored summaries. Follow the installed index for record formats and structural checks.
 Complex history, troubleshooting and handoffs may be long; default reading and writing cadence
 are the limits to control, not evidence length. HISTORY is read on demand.
 

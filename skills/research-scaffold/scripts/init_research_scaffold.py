@@ -186,8 +186,8 @@ def project_readme(target: Path, memory_root: Path | None) -> str:
         "Use an isolated demo, a local probe, or direct implementation according to uncertainty.",
         "Verify affected behavior during integration; keep detailed evidence with one owner.",
         "Run artifacts and requested research notes are work products. Consolidate project memory",
-        "at a completed work unit after confirming closeout and scope with the user; an explicit",
-        "initialization, memory update, migration, or handoff request already authorizes that scope.",
+        "at delivery when verified findings will help the next session. Respect explicit timing,",
+        "deferral, and project-specific approval rules.",
         "Detailed evidence may be long. Avoid updating memory after every small edit or probe.",
         "", "Directory names are adaptable: keep established implementation, test, and data layouts.", "",
     ])
